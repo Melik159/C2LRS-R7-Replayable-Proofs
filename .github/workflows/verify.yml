@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Mélik Lemariey
+# SPDX-License-Identifier: Apache-2.0
+name: replay-verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out evidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install system prerequisites
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends g++ unzip zstd
+      - name: Install pinned verification tools
+        run: python3 scripts/install_tools.py
+      - name: Replay evidence
+        run: ./scripts/verify.sh
+      - name: Audit publication boundary
+        run: ./scripts/audit_public.py
+

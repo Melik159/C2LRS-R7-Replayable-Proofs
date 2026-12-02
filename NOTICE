@@ -1,0 +1,10 @@
+C2LRS original component
+Copyright 2026 Mélik Lemariey
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+These files retain the existing SecureLRS names, namespace, wire identifiers,
+KDF domains and credential paths for compatibility with the v2.1.2 baseline.
+The source bytes were relocated without modification. ExpressLRS source and
+GPL-covered integration patches are maintained outside this component.
+The linked firmware remains subject to GPLv3; this component's Apache-2.0
+notice does not replace the upstream firmware's license.

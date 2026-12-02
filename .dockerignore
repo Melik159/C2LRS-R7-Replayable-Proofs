@@ -1,0 +1,7 @@
+.git
+.tools
+.work
+results/runs
+**/__pycache__
+**/*.pyc
+

@@ -1,0 +1,143 @@
+{
+  "theorems_expected": 25,
+  "theorems_verified": 25,
+  "witnesses_expected": 3,
+  "witnesses_verified": 3,
+  "negative_claims_expected": 5,
+  "negative_claims_rejected": 5,
+  "status": "PASS",
+  "observed_declarations": [
+    "R7.RcOutputCoverage.current_authorized_command_handoffs_once",
+    "R7.RcOutputCoverage.denied_runtime_blocks_concrete_serial",
+    "R7.RcOutputCoverage.denied_runtime_blocks_concrete_servo",
+    "R7.RcOutputCoverage.effective_denies_every_path",
+    "R7.RcOutputCoverage.effective_is_sticky",
+    "R7.RcOutputCoverage.no_handoff_after_effective_trace",
+    "R7.RcOutputCoverage.path_enumeration_complete",
+    "R7.RcOutputCoverage.serial_gate_refines_abstract_acceptance",
+    "R7.RcOutputCoverage.servo_gate_refines_abstract_acceptance",
+    "R7.RcOutputCoverage.stale_generation_stutters",
+    "R7.RcOutputCoverage.wrong_session_stutters",
+    "R7.RcOutputCoverage.zero_generation_stutters",
+    "R7.cleanup_cannot_overtake_effective",
+    "R7.committed_reboot_refuses_admission",
+    "R7.effective_is_sticky",
+    "R7.failed_output_ack_cannot_retire",
+    "R7.failed_persistence_reboot_is_not_durable",
+    "R7.hardware_pending_witness_is_software_effective",
+    "R7.honest_end_to_end_witness",
+    "R7.invalid_management_stutters",
+    "R7.no_software_handoff_after_effective",
+    "R7.no_software_handoff_after_effective_trace",
+    "R7.owned_valid_request_drains",
+    "R7.persistence_failure_is_fail_closed_not_effective",
+    "R7.replayed_counter_cannot_request",
+    "R7.scheduled_release_retirement_and_commit",
+    "R7.valid_management_denies_and_requests",
+    "R7.wrong_identity_cannot_request"
+  ],
+  "exact_declaration_set": true,
+  "observed_standard_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "dependency_declarations_not_counted": {
+    "property_theorems": 9,
+    "witnesses": 4,
+    "source": "lean/Proofs/RevocationEndToEnd.lean"
+  },
+  "checks": [
+    {
+      "name": "lake-build",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": [
+        "lake",
+        "build"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lake-build.log",
+      "log_sha256": "df996eec7043547c81c0415b937ae361c1a15774ab2e0b88a64901bf0ef7b831",
+      "elapsed_seconds": 1.588
+    },
+    {
+      "name": "lean-r6-dependency",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-o",
+        "RevocationEndToEnd.olean",
+        "RevocationEndToEnd.lean"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lean-r6-dependency.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 2.965
+    },
+    {
+      "name": "lean-r7-model",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-o",
+        "RevocationEndToEndR7.olean",
+        "RevocationEndToEndR7.lean"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lean-r7-model.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 5.707
+    },
+    {
+      "name": "lean-r7-rc-output-model",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "-o",
+        "RcOutputCoverageR7.olean",
+        "RcOutputCoverageR7.lean"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lean-r7-rc-output-model.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 3.614
+    },
+    {
+      "name": "lean-r7-axiom-audit",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "Audit.lean"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lean-r7-axiom-audit.log",
+      "log_sha256": "142c0f8ecd5607ec176b70ad42827c40a948aacb73b7af8aafe2b4397c1f938d",
+      "elapsed_seconds": 0.924
+    },
+    {
+      "name": "lean-r7-rc-output-axiom-audit",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": [
+        "lean",
+        "RcOutputCoverageAudit.lean"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lean-r7-rc-output-axiom-audit.log",
+      "log_sha256": "af5e9c4e410c5be77e288a4588dd3ac45d47915e8f81f69e9eb940f89dc65cdc",
+      "elapsed_seconds": 0.881
+    },
+    {
+      "name": "lean-r7-negative-controls",
+      "status": "PASS",
+      "exit_code": 1,
+      "command": [
+        "lean",
+        "Negative.lean"
+      ],
+      "log": "results/runs/20261202T131022.978681Z/lean/lean-r7-negative-controls.log",
+      "log_sha256": "a0d92dc7bff3788194679efafeb3f2ab95b4b4b74c404874a6ea15b7714072cc",
+      "elapsed_seconds": 1.122,
+      "expected_failure": true
+    }
+  ],
+  "scope": "Kernel-checked model properties only; no whole-program Lean-to-C++ refinement is established."
+}

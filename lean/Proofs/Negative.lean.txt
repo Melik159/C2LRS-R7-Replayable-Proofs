@@ -1,0 +1,42 @@
+-- SPDX-FileCopyrightText: 2026 Mélik Lemariey
+-- SPDX-License-Identifier: Apache-2.0
+
+import RevocationEndToEndR7
+
+-- An unauthenticated request must not revoke the initial state.
+def unauthenticated : R7.ManagementEvent := {
+  target := R7.identity0
+  counter := 7
+  authenticated := false
+  authorized := true
+}
+
+example :
+    (R7.step (.management unauthenticated) R7.initial).sessionAuthorized =
+      false := by
+  decide
+
+-- Retirement cannot be acknowledged when serial1 did not drain.
+example :
+    R7.softwareRevocationEffective
+      (R7.run [.management R7.honestRequest, .releasePublication,
+               .retireOutputs true false true, .persist .commit]
+              R7.initial) := by
+  decide
+
+-- A persistence failure is not a durable effective revocation.
+example :
+    R7.softwareRevocationEffective
+      (R7.run [.management R7.honestRequest, .releasePublication,
+               .retireOutputs true true true, .persist .fail]
+              R7.initial) := by
+  decide
+
+-- Software completion does not prove physical cancellation.
+example : R7.hardwarePendingWitness.hardwarePending = false := by
+  decide
+
+-- A total persistence failure cannot be claimed durable across reboot.
+example :
+    (R7.step .reboot R7.failedPersistenceWitness).sessionAuthorized = false := by
+  decide

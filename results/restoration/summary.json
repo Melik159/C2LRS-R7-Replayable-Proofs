@@ -1,0 +1,496 @@
+{
+  "campaign": "C2LRS-R7-REPLAYABLE-EVIDENCE",
+  "source_commit": "980fb0c50a32862d75b2fddb0946764da2ad01fc",
+  "integrity": {
+    "status": "PASS",
+    "verified": 89,
+    "errors": []
+  },
+  "historical_verdict": "PARTIAL",
+  "global_firmware_qualification": "NOT_ESTABLISHED",
+  "lean": {
+    "theorems_expected": 25,
+    "theorems_verified": 25,
+    "witnesses_expected": 3,
+    "witnesses_verified": 3,
+    "negative_claims_expected": 5,
+    "negative_claims_rejected": 5,
+    "status": "PASS",
+    "observed_declarations": [
+      "R7.RcOutputCoverage.current_authorized_command_handoffs_once",
+      "R7.RcOutputCoverage.denied_runtime_blocks_concrete_serial",
+      "R7.RcOutputCoverage.denied_runtime_blocks_concrete_servo",
+      "R7.RcOutputCoverage.effective_denies_every_path",
+      "R7.RcOutputCoverage.effective_is_sticky",
+      "R7.RcOutputCoverage.no_handoff_after_effective_trace",
+      "R7.RcOutputCoverage.path_enumeration_complete",
+      "R7.RcOutputCoverage.serial_gate_refines_abstract_acceptance",
+      "R7.RcOutputCoverage.servo_gate_refines_abstract_acceptance",
+      "R7.RcOutputCoverage.stale_generation_stutters",
+      "R7.RcOutputCoverage.wrong_session_stutters",
+      "R7.RcOutputCoverage.zero_generation_stutters",
+      "R7.cleanup_cannot_overtake_effective",
+      "R7.committed_reboot_refuses_admission",
+      "R7.effective_is_sticky",
+      "R7.failed_output_ack_cannot_retire",
+      "R7.failed_persistence_reboot_is_not_durable",
+      "R7.hardware_pending_witness_is_software_effective",
+      "R7.honest_end_to_end_witness",
+      "R7.invalid_management_stutters",
+      "R7.no_software_handoff_after_effective",
+      "R7.no_software_handoff_after_effective_trace",
+      "R7.owned_valid_request_drains",
+      "R7.persistence_failure_is_fail_closed_not_effective",
+      "R7.replayed_counter_cannot_request",
+      "R7.scheduled_release_retirement_and_commit",
+      "R7.valid_management_denies_and_requests",
+      "R7.wrong_identity_cannot_request"
+    ],
+    "exact_declaration_set": true,
+    "observed_standard_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "dependency_declarations_not_counted": {
+      "property_theorems": 9,
+      "witnesses": 4,
+      "source": "lean/Proofs/RevocationEndToEnd.lean"
+    },
+    "checks": [
+      {
+        "name": "lake-build",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "lake",
+          "build"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lake-build.log",
+        "log_sha256": "df996eec7043547c81c0415b937ae361c1a15774ab2e0b88a64901bf0ef7b831",
+        "elapsed_seconds": 1.633
+      },
+      {
+        "name": "lean-r6-dependency",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "lean",
+          "-o",
+          "RevocationEndToEnd.olean",
+          "RevocationEndToEnd.lean"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lean-r6-dependency.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsed_seconds": 2.466
+      },
+      {
+        "name": "lean-r7-model",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "lean",
+          "-o",
+          "RevocationEndToEndR7.olean",
+          "RevocationEndToEndR7.lean"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lean-r7-model.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsed_seconds": 5.225
+      },
+      {
+        "name": "lean-r7-rc-output-model",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "lean",
+          "-o",
+          "RcOutputCoverageR7.olean",
+          "RcOutputCoverageR7.lean"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lean-r7-rc-output-model.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsed_seconds": 3.053
+      },
+      {
+        "name": "lean-r7-axiom-audit",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "lean",
+          "Audit.lean"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lean-r7-axiom-audit.log",
+        "log_sha256": "142c0f8ecd5607ec176b70ad42827c40a948aacb73b7af8aafe2b4397c1f938d",
+        "elapsed_seconds": 0.773
+      },
+      {
+        "name": "lean-r7-rc-output-axiom-audit",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "lean",
+          "RcOutputCoverageAudit.lean"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lean-r7-rc-output-axiom-audit.log",
+        "log_sha256": "af5e9c4e410c5be77e288a4588dd3ac45d47915e8f81f69e9eb940f89dc65cdc",
+        "elapsed_seconds": 0.523
+      },
+      {
+        "name": "lean-r7-negative-controls",
+        "status": "PASS",
+        "exit_code": 1,
+        "command": [
+          "lean",
+          "Negative.lean"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/lean/lean-r7-negative-controls.log",
+        "log_sha256": "a0d92dc7bff3788194679efafeb3f2ab95b4b4b74c404874a6ea15b7714072cc",
+        "elapsed_seconds": 0.569,
+        "expected_failure": true
+      }
+    ],
+    "scope": "Kernel-checked model properties only; no whole-program Lean-to-C++ refinement is established."
+  },
+  "cpp": {
+    "contracts_expected": 30,
+    "contracts_verified": 30,
+    "word_models": [
+      32,
+      64
+    ],
+    "direct_rc_output_contracts_not_exported": 21,
+    "status": "PASS",
+    "exact_contract_source_sets": true,
+    "negative_mutation_detected": true,
+    "coverage": {
+      "R7C01 first request changes authorization state": [
+        32,
+        64
+      ],
+      "R7C02 revocation latch is sticky": [
+        32,
+        64
+      ],
+      "R7C03 request closes runtime admission": [
+        32,
+        64
+      ],
+      "R7C04 request closes publication admission": [
+        32,
+        64
+      ],
+      "R7C05 configured request requires persistence": [
+        32,
+        64
+      ],
+      "R7C06 request alone is not effective": [
+        32,
+        64
+      ],
+      "R7C07 quiesced software outputs can retire": [
+        32,
+        64
+      ],
+      "R7C08 output retirement is observable": [
+        32,
+        64
+      ],
+      "R7C09 persistence cannot be overtaken": [
+        32,
+        64
+      ],
+      "R7C10 revocation service never reopens a session": [
+        32,
+        64
+      ],
+      "R7C11 persistence is attempted exactly once": [
+        32,
+        64
+      ],
+      "R7C12 service remains fail closed": [
+        32,
+        64
+      ],
+      "R7C13 persistence failure is explicit": [
+        32,
+        64
+      ],
+      "R7C14 persistence failure is not acknowledged effective": [
+        32,
+        64
+      ],
+      "R7C15 successful persistence is committed": [
+        32,
+        64
+      ],
+      "R7C16 retired and committed revocation is effective": [
+        32,
+        64
+      ],
+      "R7C17 duplicate request is idempotent": [
+        32,
+        64
+      ],
+      "R7R01 request closes every new publication": [
+        32,
+        64
+      ],
+      "R7R02 request denies the modeled session": [
+        32,
+        64
+      ],
+      "R7R03 request is not retirement": [
+        32,
+        64
+      ],
+      "R7R04 an earlier owner must release first": [
+        32,
+        64
+      ],
+      "R7R05 output acknowledgement refines retirement": [
+        32,
+        64
+      ],
+      "R7R06 effective output state has no software pending output": [
+        32,
+        64
+      ],
+      "R7R07 failed persistence is not effective": [
+        32,
+        64
+      ],
+      "R7R08 effective state preserves authorization denial": [
+        32,
+        64
+      ],
+      "R7R09 no software handoff after effective revocation": [
+        32,
+        64
+      ],
+      "R7S01 every valid record encodes": [
+        32,
+        64
+      ],
+      "R7S02 encoded record decodes": [
+        32,
+        64
+      ],
+      "R7S03 record identity and sequence round trip": [
+        32,
+        64
+      ],
+      "R7S04 single-bit identity corruption is rejected": [
+        32,
+        64
+      ]
+    },
+    "checks": [
+      {
+        "name": "esbmc-runtime_persistence-32",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "esbmc",
+          "cpp/harness/runtime_persistence.cpp",
+          "-I",
+          "cpp/include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--32",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-runtime_persistence-32.log",
+        "log_sha256": "5d39ba0a60f0db905ef250a99cded6920033d82e33b9337450a927e568972905",
+        "elapsed_seconds": 2.248,
+        "named_contracts_expected": 17,
+        "named_contracts_missing": []
+      },
+      {
+        "name": "esbmc-runtime_persistence-64",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "esbmc",
+          "cpp/harness/runtime_persistence.cpp",
+          "-I",
+          "cpp/include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--64",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-runtime_persistence-64.log",
+        "log_sha256": "8f9d961f1c3c212eb3aac8600932a89ebc5768e30111ad904d48f2c265198a04",
+        "elapsed_seconds": 1.835,
+        "named_contracts_expected": 17,
+        "named_contracts_missing": []
+      },
+      {
+        "name": "esbmc-refinement_pipeline-32",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "esbmc",
+          "cpp/harness/refinement_pipeline.cpp",
+          "-I",
+          "cpp/include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--32",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-refinement_pipeline-32.log",
+        "log_sha256": "06499412ad4908dbe2e7eba47226fa0999233f32432e4d1e950d5ac8e7a2a4aa",
+        "elapsed_seconds": 0.676,
+        "named_contracts_expected": 9,
+        "named_contracts_missing": []
+      },
+      {
+        "name": "esbmc-refinement_pipeline-64",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "esbmc",
+          "cpp/harness/refinement_pipeline.cpp",
+          "-I",
+          "cpp/include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--64",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-refinement_pipeline-64.log",
+        "log_sha256": "326a40cc6f31d7d182d657837d93361892738414012e63d307797d4bb87bd595",
+        "elapsed_seconds": 0.731,
+        "named_contracts_expected": 9,
+        "named_contracts_missing": []
+      },
+      {
+        "name": "esbmc-revocation_record-32",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "esbmc",
+          "cpp/harness/revocation_record.cpp",
+          "cpp/include/PairCredentials.cpp",
+          "cpp/include/SecureLRSCredentialStore.cpp",
+          "-I",
+          "cpp/include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--32",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-revocation_record-32.log",
+        "log_sha256": "a8113cfad4b2f4f2ff09fa68ff7705f8aab6b80015e2daeba5f253cad8dd78dd",
+        "elapsed_seconds": 35.037,
+        "named_contracts_expected": 4,
+        "named_contracts_missing": []
+      },
+      {
+        "name": "esbmc-revocation_record-64",
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "esbmc",
+          "cpp/harness/revocation_record.cpp",
+          "cpp/include/PairCredentials.cpp",
+          "cpp/include/SecureLRSCredentialStore.cpp",
+          "-I",
+          "cpp/include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--64",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-revocation_record-64.log",
+        "log_sha256": "4d377ab7ff5c09496bb28c836ee7e269ba56f5b627b04e7771df97e2a2a7a3a9",
+        "elapsed_seconds": 33.891,
+        "named_contracts_expected": 4,
+        "named_contracts_missing": []
+      },
+      {
+        "name": "esbmc-negative-disabled-request",
+        "status": "PASS",
+        "exit_code": 1,
+        "command": [
+          "esbmc",
+          "cpp/harness/runtime_persistence.cpp",
+          "-I",
+          "results/runs/20261202T131253.202770Z/cpp/mutant-include",
+          "-D__STDC_HOSTED__=0",
+          "-DATOMIC_INT_LOCK_FREE=2",
+          "--std",
+          "c++17",
+          "--64",
+          "--unwind",
+          "260",
+          "--timeout",
+          "180",
+          "--memlimit",
+          "4g",
+          "--multi-property"
+        ],
+        "log": "results/runs/20261202T131253.202770Z/cpp/esbmc-negative-disabled-request.log",
+        "log_sha256": "33e49debb4c6adf796afb5b5f06f914b518d8752a17f3d4ca7e3a8900eab1a5e",
+        "elapsed_seconds": 1.679,
+        "expected_failure": true
+      }
+    ],
+    "scope": "Local bounded source contracts under explicit atomic and environment assumptions; not a whole-firmware or binary proof."
+  },
+  "integrity_after": {
+    "status": "PASS",
+    "verified": 89,
+    "errors": []
+  },
+  "status": "PASS"
+}

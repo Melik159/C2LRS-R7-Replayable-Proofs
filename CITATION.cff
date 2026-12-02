@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Mélik Lemariey
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+message: "Please cite this reproducible evidence package and retain its stated scope and limitations."
+type: software
+title: "C2LRS R7 — Replayable Formal Verification Evidence"
+version: "R7-public-evidence-1"
+date-released: 2026-12-02
+authors:
+  - family-names: "Lemariey"
+    given-names: "Mélik"
+    affiliation: "C2Spectrum — independent research and development project"
+    email: "ceo@c2spectrum.com"
+url: "https://c2spectrum.com"
+repository-code: "https://github.com/Melik159/C2LRS-R7-Replayable-Proofs"
+license: Apache-2.0
+abstract: >-
+  Authentic selected Lean proofs and local C++ contracts from C2LRS R7,
+  derived from source commit 980fb0c50a32862d75b2fddb0946764da2ad01fc.
+  The package establishes selected model and source-level properties only; it
+  does not establish complete firmware correctness, binary assurance, hardware
+  qualification, or operational safety.
+keywords:
+  - formal verification
+  - Lean 4
+  - ESBMC
+  - embedded firmware security
+  - reproducible research
+

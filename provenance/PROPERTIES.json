@@ -1,0 +1,113 @@
+{
+  "campaign": "C2LRS-R7-REPLAYABLE-EVIDENCE",
+  "source_commit": "980fb0c50a32862d75b2fddb0946764da2ad01fc",
+  "r6_baseline_commit": "bfc98e47932d584865d439a442f047a4ab4a486f",
+  "historical_verdict": "PARTIAL",
+  "lean": {
+    "property_theorems": [
+      "R7.invalid_management_stutters",
+      "R7.valid_management_denies_and_requests",
+      "R7.wrong_identity_cannot_request",
+      "R7.replayed_counter_cannot_request",
+      "R7.owned_valid_request_drains",
+      "R7.failed_output_ack_cannot_retire",
+      "R7.persistence_failure_is_fail_closed_not_effective",
+      "R7.committed_reboot_refuses_admission",
+      "R7.effective_is_sticky",
+      "R7.no_software_handoff_after_effective",
+      "R7.no_software_handoff_after_effective_trace",
+      "R7.cleanup_cannot_overtake_effective",
+      "R7.scheduled_release_retirement_and_commit",
+      "R7.RcOutputCoverage.path_enumeration_complete",
+      "R7.RcOutputCoverage.stale_generation_stutters",
+      "R7.RcOutputCoverage.zero_generation_stutters",
+      "R7.RcOutputCoverage.wrong_session_stutters",
+      "R7.RcOutputCoverage.effective_denies_every_path",
+      "R7.RcOutputCoverage.effective_is_sticky",
+      "R7.RcOutputCoverage.no_handoff_after_effective_trace",
+      "R7.RcOutputCoverage.current_authorized_command_handoffs_once",
+      "R7.RcOutputCoverage.serial_gate_refines_abstract_acceptance",
+      "R7.RcOutputCoverage.servo_gate_refines_abstract_acceptance",
+      "R7.RcOutputCoverage.denied_runtime_blocks_concrete_serial",
+      "R7.RcOutputCoverage.denied_runtime_blocks_concrete_servo"
+    ],
+    "witnesses": [
+      "R7.failed_persistence_reboot_is_not_durable",
+      "R7.honest_end_to_end_witness",
+      "R7.hardware_pending_witness_is_software_effective"
+    ],
+    "negative_claims": 5,
+    "allowed_standard_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dependency_declarations_not_counted": {
+      "property_theorems": 9,
+      "witnesses": 4,
+      "source": "lean/Proofs/RevocationEndToEnd.lean"
+    }
+  },
+  "cpp": {
+    "word_models": [32, 64],
+    "groups": [
+      {
+        "name": "runtime_persistence",
+        "harness": "cpp/harness/runtime_persistence.cpp",
+        "extra_sources": [],
+        "labels": [
+          "R7C01 first request changes authorization state",
+          "R7C02 revocation latch is sticky",
+          "R7C03 request closes runtime admission",
+          "R7C04 request closes publication admission",
+          "R7C05 configured request requires persistence",
+          "R7C06 request alone is not effective",
+          "R7C07 quiesced software outputs can retire",
+          "R7C08 output retirement is observable",
+          "R7C09 persistence cannot be overtaken",
+          "R7C10 revocation service never reopens a session",
+          "R7C11 persistence is attempted exactly once",
+          "R7C12 service remains fail closed",
+          "R7C13 persistence failure is explicit",
+          "R7C14 persistence failure is not acknowledged effective",
+          "R7C15 successful persistence is committed",
+          "R7C16 retired and committed revocation is effective",
+          "R7C17 duplicate request is idempotent"
+        ]
+      },
+      {
+        "name": "refinement_pipeline",
+        "harness": "cpp/harness/refinement_pipeline.cpp",
+        "extra_sources": [],
+        "labels": [
+          "R7R01 request closes every new publication",
+          "R7R02 request denies the modeled session",
+          "R7R03 request is not retirement",
+          "R7R04 an earlier owner must release first",
+          "R7R05 output acknowledgement refines retirement",
+          "R7R06 effective output state has no software pending output",
+          "R7R07 failed persistence is not effective",
+          "R7R08 effective state preserves authorization denial",
+          "R7R09 no software handoff after effective revocation"
+        ]
+      },
+      {
+        "name": "revocation_record",
+        "harness": "cpp/harness/revocation_record.cpp",
+        "extra_sources": [
+          "cpp/include/PairCredentials.cpp",
+          "cpp/include/SecureLRSCredentialStore.cpp"
+        ],
+        "labels": [
+          "R7S01 every valid record encodes",
+          "R7S02 encoded record decodes",
+          "R7S03 record identity and sequence round trip",
+          "R7S04 single-bit identity corruption is rejected"
+        ]
+      }
+    ],
+    "direct_rc_output_contracts_not_exported": 21,
+    "direct_rc_output_reason": "Production-derived GPLv3/private-source dependencies are not cleared for this public Apache-2.0 package."
+  },
+  "global_firmware_qualification": "NOT_ESTABLISHED"
+}
+

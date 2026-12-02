@@ -1,0 +1,25 @@
+{
+  "document_job": "C2LRS-R7-REPLAYABLE-EVIDENCE-TRILINGUAL",
+  "date_utc": "2026-12-02",
+  "resolved_brand_release": "v1.1-20261014",
+  "brand_directive_sha256": "0700d0f794b52dd68f7d0bf21c9d87a8a6c1e7e2e8ed071e85c20760df383e2c",
+  "brand_contract_sha256": "feb5cb052a5cdf7cfeec10f6b157db79ebd1243042901adfd09de1e6fb84d015",
+  "document_style_sha256": "c51df1ae6c7c2ae0fcae65464c9ffad001593772d6d88315c13f86ae285f541a",
+  "color_tokens_sha256": "83d2061f87b6d974b75f43a93c1edf38546ae94e3bdf0e3866c3097555c6c23c",
+  "logo_guidance_sha256": "f77ef2833b08f1d2f208278fdefb4b94d16b6eac132fdcbe4e9099e6729e38cf",
+  "typography_guidance_sha256": "a3c940ef69aa066fa19ed027dd2ee8e9d026dbdce6c5593284123fb137b5d9c7",
+  "fr_guide_sha256": "b9246b3b629821a39e401187d4693738c3b7db9f554b3d0586de3190b79f31ca",
+  "fr_template_sha256": "d5563075758a91cbbd1af0168d2ed9d63de28030bb8e53eb28db6507279f6d55",
+  "en_guide_sha256": "d2f14ff252aa85bb49a617608207e3034a2a64fa03c7b36cab14105ddddc767c",
+  "en_template_sha256": "80e120be3079c10568493c1e9b9e881110010ad89d132781e5834b2324042540",
+  "formats": ["GitHub Markdown", "CSV", "JSON", "Lean", "C++"],
+  "languages": {
+    "en": "official English guidance",
+    "fr": "official French guidance",
+    "uk": "English documentary guidance used as the explicit fallback; no official Ukrainian template was available"
+  },
+  "editable_sources_preserved": true,
+  "logo_used": false,
+  "public_release_requires_owner_approval": true
+}
+

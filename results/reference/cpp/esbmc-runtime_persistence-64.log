@@ -1,0 +1,222 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing cpp/harness/runtime_persistence.cpp
+In file included from <built-in>:479:
+<command line>:6:9: warning: redefining builtin macro [-Wbuiltin-macro-redefined]
+    6 | #define __STDC_HOSTED__ 0
+      |         ^
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.915s
+GOTO program processing time: 0.037s
+Starting Bounded Model Checking
+WARNING: no body for function Session#
+Unwinding loop 29 iteration 1   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 2   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 3   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 4   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 5   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 6   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 7   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 8   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 9   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 10   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 11   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 12   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 13   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 14   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 15   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 16   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 1   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 2   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 3   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 4   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 5   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 6   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 7   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 8   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 9   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 10   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 11   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 12   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 13   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 14   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 15   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+Unwinding loop 29 iteration 16   file cpp/include/PairCredentials.cpp line 52 column 5 function allZero
+WARNING: no body for function clear#
+WARNING: no body for function secureWipe#*v#l#S
+WARNING: no body for function secureWipe#*v#l#S
+WARNING: no body for function secureWipe#*v#l#S
+Symex completed in: 0.172s (1052 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.005s (removed 981 assignments)
+Generated 516 VCC(s), 5 remaining after simplification (71 assignments)
+No solver specified; defaulting to bitwuzla
+Slicing time: 0.000s (removed 26 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C11 persistence is attempted exactly once at file cpp/harness/runtime_persistence.cpp line 80 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.006s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.005s
+Slicing time: 0.004s (removed 14 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C13 persistence failure is explicit at file cpp/harness/runtime_persistence.cpp line 86 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.008s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.005s (removed 13 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C14 persistence failure is not acknowledged effective at file cpp/harness/runtime_persistence.cpp line 89 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.007s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.001s (removed 14 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C15 successful persistence is committed at file cpp/harness/runtime_persistence.cpp line 94 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.010s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.001s (removed 13 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C16 retired and committed revocation is effective at file cpp/harness/runtime_persistence.cpp line 97 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.006s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.009s
+BMC program time: 0.265s
+
+** Results:
+/esbmc-vfs/cpp/atomic, function atomic
+  PASSED       [atomic.object-out-of-bounds.1]                      line  49  dereference failure: Access to object out of bounds
+  PASSED       [atomic.assertion.1]                                 line  49  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function compare_exchange_strong
+  PASSED       [compare_exchange_strong.object-out-of-bounds.1]     line 100  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.1]                line 100  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [compare_exchange_strong.object-out-of-bounds.2]     line 102  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.2]                line 102  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [compare_exchange_strong.object-out-of-bounds.3]     line 104  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.3]                line 104  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function exchange
+  PASSED       [exchange.object-out-of-bounds.1]                    line  88  dereference failure: Access to object out of bounds
+  PASSED       [exchange.assertion.1]                               line  88  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [exchange.object-out-of-bounds.2]                    line  89  dereference failure: Access to object out of bounds
+  PASSED       [exchange.assertion.2]                               line  89  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function fetch_or
+  PASSED       [fetch_or.object-out-of-bounds.1]                    line 167  dereference failure: Access to object out of bounds
+  PASSED       [fetch_or.assertion.1]                               line 167  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [fetch_or.object-out-of-bounds.2]                    line 168  dereference failure: Access to object out of bounds
+  PASSED       [fetch_or.assertion.2]                               line 168  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function load
+  PASSED       [load.object-out-of-bounds.1]                        line  69  dereference failure: Access to object out of bounds
+  PASSED       [load.assertion.1]                                   line  69  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function store
+  PASSED       [store.object-out-of-bounds.1]                       line  62  dereference failure: Access to object out of bounds
+  PASSED       [store.assertion.1]                                  line  62  dereference failure: Incorrect alignment when accessing data object
+cpp/harness/runtime_persistence.cpp, function HarnessRevocationStore
+  PASSED       [HarnessRevocationStore.object-out-of-bounds.1]      line  17  dereference failure: Access to object out of bounds
+  PASSED       [HarnessRevocationStore.assertion.1]                 line  17  dereference failure: Incorrect alignment when accessing data object
+cpp/harness/runtime_persistence.cpp, function main
+  PASSED       [main.assertion.1]                                   line  58  R7C01 first request changes authorization state
+  PASSED       [main.assertion.2]                                   line  59  R7C02 revocation latch is sticky
+  PASSED       [main.assertion.3]                                   line  60  R7C03 request closes runtime admission
+  PASSED       [main.assertion.4]                                   line  62  R7C04 request closes publication admission
+  PASSED       [main.assertion.5]                                   line  64  R7C05 configured request requires persistence
+  PASSED       [main.assertion.6]                                   line  67  R7C06 request alone is not effective
+  PASSED       [main.assertion.7]                                   line  70  R7C07 quiesced software outputs can retire
+  PASSED       [main.assertion.8]                                   line  72  R7C08 output retirement is observable
+  PASSED       [main.assertion.9]                                   line  74  R7C09 persistence cannot be overtaken
+  PASSED       [main.assertion.10]                                  line  78  R7C10 revocation service never reopens a session
+  PASSED       [main.assertion.11]                                  line  80  R7C11 persistence is attempted exactly once
+  PASSED       [main.assertion.12]                                  line  82  R7C12 service remains fail closed
+  PASSED       [main.assertion.13]                                  line  86  R7C13 persistence failure is explicit
+  PASSED       [main.assertion.14]                                  line  89  R7C14 persistence failure is not acknowledged effective
+  PASSED       [main.assertion.15]                                  line  94  R7C15 successful persistence is committed
+  PASSED       [main.assertion.16]                                  line  97  R7C16 retired and committed revocation is effective
+  PASSED       [main.assertion.17]                                  line 101  R7C17 duplicate request is idempotent
+cpp/harness/runtime_persistence.cpp, function revoke
+  PASSED       [revoke.object-out-of-bounds.1]                      line  29  dereference failure: Access to object out of bounds
+  PASSED       [revoke.assertion.1]                                 line  29  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [revoke.object-out-of-bounds.2]                      line  30  dereference failure: Access to object out of bounds
+  PASSED       [revoke.assertion.2]                                 line  30  dereference failure: Incorrect alignment when accessing data object
+cpp/harness/runtime_persistence.cpp, function ~HarnessRevocationStore
+  PASSED       [~HarnessRevocationStore.object-out-of-bounds.1]     line  17  dereference failure: Access to object out of bounds
+  PASSED       [~HarnessRevocationStore.assertion.1]                line  17  dereference failure: Incorrect alignment when accessing data object
+cpp/include/PairCredentials.cpp, function allZero
+  PASSED       [allZero.object-out-of-bounds.1]                     line  53  dereference failure: Access to object out of bounds
+  PASSED       [allZero.assertion.1]                                line  53  dereference failure: Incorrect alignment when accessing data object
+cpp/include/PairCredentials.cpp, function validate
+  PASSED       [validate.object-out-of-bounds.1]                    line  59  dereference failure: Access to object out of bounds
+  PASSED       [validate.assertion.1]                               line  59  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [validate.object-out-of-bounds.2]                    line  63  dereference failure: Access to object out of bounds
+  PASSED       [validate.assertion.2]                               line  63  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [validate.object-out-of-bounds.3]                    line  65  dereference failure: Access to object out of bounds
+  PASSED       [validate.assertion.3]                               line  65  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [validate.object-out-of-bounds.4]                    line  67  dereference failure: Access to object out of bounds
+  PASSED       [validate.assertion.4]                               line  67  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSCredentialStore.h, function SessionRevocationStore
+  PASSED       [SessionRevocationStore.object-out-of-bounds.1]      line 193  dereference failure: Access to object out of bounds
+  PASSED       [SessionRevocationStore.assertion.1]                 line 193  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSCredentialStore.h, function ~SessionRevocationStore
+  PASSED       [~SessionRevocationStore.object-out-of-bounds.1]     line 195  dereference failure: Access to object out of bounds
+  PASSED       [~SessionRevocationStore.assertion.1]                line 195  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSIntegration.cpp, function SessionGenerationAllocator
+  PASSED       [SessionGenerationAllocator.object-out-of-bounds.1]  line 268  dereference failure: Access to object out of bounds
+  PASSED       [SessionGenerationAllocator.assertion.1]             line 268  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSIntegration.cpp, function TestOnlyRevocationStore
+  PASSED       [TestOnlyRevocationStore.object-out-of-bounds.1]     line  82  dereference failure: Access to object out of bounds
+  PASSED       [TestOnlyRevocationStore.assertion.1]                line  82  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSIntegration.cpp, function incrementSaturating
+  PASSED       [incrementSaturating.object-out-of-bounds.1]         line 110  dereference failure: Access to object out of bounds
+  PASSED       [incrementSaturating.assertion.1]                    line 110  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [incrementSaturating.object-out-of-bounds.2]         line 111  dereference failure: Access to object out of bounds
+  PASSED       [incrementSaturating.assertion.2]                    line 111  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSIntegration.cpp, function reset
+  PASSED       [reset.object-out-of-bounds.1]                       line 273  dereference failure: Access to object out of bounds
+  PASSED       [reset.assertion.1]                                  line 273  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [reset.object-out-of-bounds.2]                       line 274  dereference failure: Access to object out of bounds
+  PASSED       [reset.assertion.2]                                  line 274  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [reset.object-out-of-bounds.3]                       line 275  dereference failure: Access to object out of bounds
+  PASSED       [reset.assertion.3]                                  line 275  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [reset.object-out-of-bounds.4]                       line 276  dereference failure: Access to object out of bounds
+  PASSED       [reset.assertion.4]                                  line 276  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSIntegration.cpp, function runtimeService
+  PASSED       [runtimeService.object-out-of-bounds.1]              line 645  dereference failure: Access to object out of bounds
+  PASSED       [runtimeService.assertion.1]                         line 645  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [runtimeService.assertion.2]                         line 645  dereference failure: Program code accessed with non-zero offset
+cpp/include/SecureLRSIntegration.cpp, function ~TestOnlyRevocationStore
+  PASSED       [~TestOnlyRevocationStore.object-out-of-bounds.1]    line  82  dereference failure: Access to object out of bounds
+  PASSED       [~TestOnlyRevocationStore.assertion.1]               line  82  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSStateGate.h, function RuntimeStateGuard
+  PASSED       [RuntimeStateGuard.object-out-of-bounds.1]           line  24  dereference failure: Access to object out of bounds
+  PASSED       [RuntimeStateGuard.assertion.1]                      line  24  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [RuntimeStateGuard.object-out-of-bounds.2]           line  24  dereference failure: Access to object out of bounds
+  PASSED       [RuntimeStateGuard.assertion.2]                      line  24  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSStateGate.h, function RuntimeWriteGuard
+  PASSED       [RuntimeWriteGuard.object-out-of-bounds.1]           line  43  dereference failure: Access to object out of bounds
+  PASSED       [RuntimeWriteGuard.assertion.1]                      line  43  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [RuntimeWriteGuard.object-out-of-bounds.2]           line  45  dereference failure: Access to object out of bounds
+  PASSED       [RuntimeWriteGuard.assertion.2]                      line  45  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [RuntimeWriteGuard.object-out-of-bounds.3]           line  46  dereference failure: Access to object out of bounds
+  PASSED       [RuntimeWriteGuard.assertion.3]                      line  46  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSStateGate.h, function operator bool
+  PASSED       [operator bool.object-out-of-bounds.1]               line  26  dereference failure: Access to object out of bounds
+  PASSED       [operator bool.assertion.1]                          line  26  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [operator bool.object-out-of-bounds.2]               line  49  dereference failure: Access to object out of bounds
+  PASSED       [operator bool.assertion.2]                          line  49  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSStateGate.h, function ~RuntimeStateGuard
+  PASSED       [~RuntimeStateGuard.object-out-of-bounds.1]          line  25  dereference failure: Access to object out of bounds
+  PASSED       [~RuntimeStateGuard.assertion.1]                     line  25  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [~RuntimeStateGuard.object-out-of-bounds.2]          line  25  dereference failure: Access to object out of bounds
+  PASSED       [~RuntimeStateGuard.assertion.2]                     line  25  dereference failure: Incorrect alignment when accessing data object
+cpp/include/SecureLRSStateGate.h, function ~RuntimeWriteGuard
+  PASSED       [~RuntimeWriteGuard.object-out-of-bounds.1]          line  48  dereference failure: Access to object out of bounds
+  PASSED       [~RuntimeWriteGuard.assertion.1]                     line  48  dereference failure: Incorrect alignment when accessing data object
+
+** 0 of 100 properties failed, 100 passed
+Solver: Bitwuzla 0.9.0 • Decision procedure total time: 0.054s • Avg: 0.000s/property
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.6.0 64-bit x86_64 linux

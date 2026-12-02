@@ -1,0 +1,9 @@
+.tools/
+.work/
+results/runs/
+lean/.lake/
+lean/lake-manifest.json
+**/*.olean
+**/__pycache__/
+*.pyc
+

@@ -1,0 +1,215 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing cpp/harness/runtime_persistence.cpp
+In file included from <built-in>:479:
+<command line>:6:9: warning: redefining builtin macro [-Wbuiltin-macro-redefined]
+    6 | #define __STDC_HOSTED__ 0
+      |         ^
+Converting
+Generating GOTO Program
+GOTO program creation time: 2.308s
+GOTO program processing time: 0.016s
+Starting Bounded Model Checking
+WARNING: no body for function Session#
+Symex completed in: 0.054s (788 assignments)
+Caching time: 0.000s (removed 4 assertions)
+Slicing time: 0.002s (removed 780 assignments)
+Generated 238 VCC(s), 3 remaining after simplification (4 assignments)
+No solver specified; defaulting to bitwuzla
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C04 request closes publication admission at file cpp/harness/runtime_persistence.cpp line 62 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 62 column 5 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 62 column 5 function main
+  R7C04 request closes publication admission
+  !return_value$_begin$4
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C07 quiesced software outputs can retire at file cpp/harness/runtime_persistence.cpp line 70 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 70 column 5 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 70 column 5 function main
+  R7C07 quiesced software outputs can retire
+  return_value$_runtimeCompleteRevocationOutputs$7
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C08 output retirement is observable at file cpp/harness/runtime_persistence.cpp line 72 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 72 column 5 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 72 column 5 function main
+  R7C08 output retirement is observable
+  return_value$_runtimeRevocationOutputsRetired$8
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C11 persistence is attempted exactly once at file cpp/harness/runtime_persistence.cpp line 80 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 80 column 5 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 80 column 5 function main
+  R7C11 persistence is attempted exactly once
+  store.calls == 1
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C13 persistence failure is explicit at file cpp/harness/runtime_persistence.cpp line 86 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 86 column 9 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 86 column 9 function main
+  R7C13 persistence failure is explicit
+  (signed int)return_value$_runtimeRevocationPersistenceStatus$12 == 4
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C15 successful persistence is committed at file cpp/harness/runtime_persistence.cpp line 94 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 94 column 9 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 94 column 9 function main
+  R7C15 successful persistence is committed
+  (signed int)return_value$_runtimeRevocationPersistenceStatus$14 == 3
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7C16 retired and committed revocation is effective at file cpp/harness/runtime_persistence.cpp line 97 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+
+[Counterexample]
+
+
+State 1 file cpp/harness/runtime_persistence.cpp line 97 column 9 function main thread 0
+----------------------------------------------------
+Violated property:
+  file cpp/harness/runtime_persistence.cpp line 97 column 9 function main
+  R7C16 retired and committed revocation is effective
+  return_value$_runtimeRevocationEffective$15
+
+BMC program time: 0.073s
+
+** Results:
+/esbmc-vfs/cpp/atomic, function atomic
+  PASSED       [atomic.object-out-of-bounds.1]                      line  49  dereference failure: Access to object out of bounds
+  PASSED       [atomic.assertion.1]                                 line  49  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function compare_exchange_strong
+  PASSED       [compare_exchange_strong.object-out-of-bounds.1]     line 100  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.1]                line 100  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [compare_exchange_strong.object-out-of-bounds.2]     line 102  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.2]                line 102  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function exchange
+  PASSED       [exchange.object-out-of-bounds.1]                    line  88  dereference failure: Access to object out of bounds
+  PASSED       [exchange.assertion.1]                               line  88  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [exchange.object-out-of-bounds.2]                    line  89  dereference failure: Access to object out of bounds
+  PASSED       [exchange.assertion.2]                               line  89  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function fetch_or
+  PASSED       [fetch_or.object-out-of-bounds.1]                    line 167  dereference failure: Access to object out of bounds
+  PASSED       [fetch_or.assertion.1]                               line 167  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [fetch_or.object-out-of-bounds.2]                    line 168  dereference failure: Access to object out of bounds
+  PASSED       [fetch_or.assertion.2]                               line 168  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function load
+  PASSED       [load.object-out-of-bounds.1]                        line  69  dereference failure: Access to object out of bounds
+  PASSED       [load.assertion.1]                                   line  69  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function store
+  PASSED       [store.object-out-of-bounds.1]                       line  62  dereference failure: Access to object out of bounds
+  PASSED       [store.assertion.1]                                  line  62  dereference failure: Incorrect alignment when accessing data object
+cpp/harness/runtime_persistence.cpp, function HarnessRevocationStore
+  PASSED       [HarnessRevocationStore.object-out-of-bounds.1]      line  17  dereference failure: Access to object out of bounds
+  PASSED       [HarnessRevocationStore.assertion.1]                 line  17  dereference failure: Incorrect alignment when accessing data object
+cpp/harness/runtime_persistence.cpp, function main
+  PASSED       [main.assertion.1]                                   line  58  R7C01 first request changes authorization state
+  PASSED       [main.assertion.2]                                   line  59  R7C02 revocation latch is sticky
+  PASSED       [main.assertion.3]                                   line  60  R7C03 request closes runtime admission
+  FAILED       [main.assertion.4]                                   line  62  R7C04 request closes publication admission
+  PASSED       [main.assertion.5]                                   line  64  R7C05 configured request requires persistence
+  PASSED       [main.assertion.6]                                   line  67  R7C06 request alone is not effective
+  FAILED       [main.assertion.7]                                   line  70  R7C07 quiesced software outputs can retire
+  FAILED       [main.assertion.8]                                   line  72  R7C08 output retirement is observable
+  PASSED       [main.assertion.9]                                   line  74  R7C09 persistence cannot be overtaken
+  PASSED       [main.assertion.10]                                  line  78  R7C10 revocation service never reopens a session
+  FAILED       [main.assertion.11]                                  line  80  R7C11 persistence is attempted exactly once
+  PASSED       [main.assertion.12]                                  line  82  R7C12 service remains fail closed
+  FAILED       [main.assertion.13]                                  line  86  R7C13 persistence failure is explicit
+  PASSED       [main.assertion.14]                                  line  89  R7C14 persistence failure is not acknowledged effective
+  FAILED       [main.assertion.15]                                  line  94  R7C15 successful persistence is committed
+  FAILED       [main.assertion.16]                                  line  97  R7C16 retired and committed revocation is effective
+  PASSED       [main.assertion.17]                                  line 101  R7C17 duplicate request is idempotent
+cpp/harness/runtime_persistence.cpp, function ~HarnessRevocationStore
+  PASSED       [~HarnessRevocationStore.object-out-of-bounds.1]     line  17  dereference failure: Access to object out of bounds
+  PASSED       [~HarnessRevocationStore.assertion.1]                line  17  dereference failure: Incorrect alignment when accessing data object
+results/runs/20261202T131022.978681Z/cpp/mutant-include/SecureLRSCredentialStore.h, function SessionRevocationStore
+  PASSED       [SessionRevocationStore.object-out-of-bounds.1]      line 193  dereference failure: Access to object out of bounds
+  PASSED       [SessionRevocationStore.assertion.1]                 line 193  dereference failure: Incorrect alignment when accessing data object
+results/runs/20261202T131022.978681Z/cpp/mutant-include/SecureLRSCredentialStore.h, function ~SessionRevocationStore
+  PASSED       [~SessionRevocationStore.object-out-of-bounds.1]     line 195  dereference failure: Access to object out of bounds
+  PASSED       [~SessionRevocationStore.assertion.1]                line 195  dereference failure: Incorrect alignment when accessing data object
+results/runs/20261202T131022.978681Z/cpp/mutant-include/SecureLRSIntegration.cpp, function SessionGenerationAllocator
+  PASSED       [SessionGenerationAllocator.object-out-of-bounds.1]  line 268  dereference failure: Access to object out of bounds
+  PASSED       [SessionGenerationAllocator.assertion.1]             line 268  dereference failure: Incorrect alignment when accessing data object
+results/runs/20261202T131022.978681Z/cpp/mutant-include/SecureLRSIntegration.cpp, function TestOnlyRevocationStore
+  PASSED       [TestOnlyRevocationStore.object-out-of-bounds.1]     line  82  dereference failure: Access to object out of bounds
+  PASSED       [TestOnlyRevocationStore.assertion.1]                line  82  dereference failure: Incorrect alignment when accessing data object
+results/runs/20261202T131022.978681Z/cpp/mutant-include/SecureLRSIntegration.cpp, function ~TestOnlyRevocationStore
+  PASSED       [~TestOnlyRevocationStore.object-out-of-bounds.1]    line  82  dereference failure: Access to object out of bounds
+  PASSED       [~TestOnlyRevocationStore.assertion.1]               line  82  dereference failure: Incorrect alignment when accessing data object
+
+** 7 of 49 properties failed, 42 passed
+Solver: Bitwuzla 0.9.0 • Decision procedure total time: 0.007s • Avg: 0.000s/property
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

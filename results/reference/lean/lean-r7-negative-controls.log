@@ -1,0 +1,23 @@
+Negative.lean:17:2: error: tactic 'decide' proved that the proposition
+  (R7.step (R7.Event.management unauthenticated) R7.initial).sessionAuthorized = false
+is false
+Negative.lean:25:2: error: tactic 'decide' proved that the proposition
+  R7.softwareRevocationEffective
+    (R7.run
+      [R7.Event.management R7.honestRequest, R7.Event.releasePublication, R7.Event.retireOutputs true false true,
+        R7.Event.persist R7.PersistResult.commit]
+      R7.initial)
+is false
+Negative.lean:33:2: error: tactic 'decide' proved that the proposition
+  R7.softwareRevocationEffective
+    (R7.run
+      [R7.Event.management R7.honestRequest, R7.Event.releasePublication, R7.Event.retireOutputs true true true,
+        R7.Event.persist R7.PersistResult.fail]
+      R7.initial)
+is false
+Negative.lean:37:2: error: tactic 'decide' proved that the proposition
+  R7.hardwarePendingWitness.hardwarePending = false
+is false
+Negative.lean:42:2: error: tactic 'decide' proved that the proposition
+  (R7.step R7.Event.reboot R7.failedPersistenceWitness).sessionAuthorized = false
+is false

@@ -1,0 +1,30 @@
+{
+  "source_commit": "980fb0c50a32862d75b2fddb0946764da2ad01fc",
+  "files": [
+    {"public": "lean/Proofs/RevocationEndToEnd.lean", "origin": "research/formal-verification/FV-02-R6/models/RevocationEndToEnd.lean", "sha256": "4f2cb07ff9a04df87fb5ee2d860379bfc94b793869b42b063d95dfa3e77b109f", "license": "Apache-2.0"},
+    {"public": "lean/Proofs/RevocationEndToEndR7.lean", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/models/RevocationEndToEndR7.lean", "sha256": "a44b79c0f7070a455ba34d9fbdca0de8bc60df593f47b42d414402126b99682e", "license": "Apache-2.0"},
+    {"public": "lean/Proofs/Audit.lean", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/models/Audit.lean", "sha256": "5225f199f7814aed4228c91543385bbafe38ea4879b1b714740ed31b1ea09909", "license": "Apache-2.0"},
+    {"public": "lean/Proofs/Negative.lean.txt", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/models/Negative.lean.txt", "sha256": "2c62aaa340c04006661893c542bfa75bac9684afed486fa5365a2ca928413074", "license": "Apache-2.0"},
+    {"public": "lean/Proofs/RcOutputCoverageR7.lean", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/models/RcOutputCoverageR7.lean", "sha256": "db397061774813ae2fcab28f2efe30b51b0ba62fbd004e2fd159a6942e6ed63d", "license": "Apache-2.0"},
+    {"public": "lean/Proofs/RcOutputCoverageAudit.lean", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/models/RcOutputCoverageAudit.lean", "sha256": "831f7daae24c2535cc8bfc8f5ef5191316d94192a8240e1c54b3a50be6f63c61", "license": "Apache-2.0"},
+    {"public": "cpp/harness/runtime_persistence.cpp", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/harness/runtime_persistence.cpp", "sha256": "1c8d8285afc19620c539d2bfc06c8b59d8206dd07d4756f07e86f2f2015b1aee", "license": "Apache-2.0"},
+    {"public": "cpp/harness/refinement_pipeline.cpp", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/harness/refinement_pipeline.cpp", "sha256": "f4d45add715573a4434992b28ef2f3123ce7db449ab30e1201956737cab8356f", "license": "Apache-2.0"},
+    {"public": "cpp/harness/revocation_record.cpp", "origin": "research/formal-verification/FV-02-R7-SEC-REVOKE/harness/revocation_record.cpp", "sha256": "6d85b6373ad16c2f7eb64463ecec17b3c4c5a2f4f0ba335c43584a5a1e324da5", "license": "Apache-2.0"},
+    {"public": "cpp/include/Blake2s.cpp", "origin": "components/c2lrs/src/Blake2s.cpp", "sha256": "8e2368d8074df8ed97970a9655e1c34242e3b99c30493dac161cb69d393897ec", "license": "Apache-2.0"},
+    {"public": "cpp/include/Blake2s.h", "origin": "components/c2lrs/src/Blake2s.h", "sha256": "3872476415ba4bf5b80b6bcdad41ced1d4fa712e7f6339a76dbd517a17503579", "license": "Apache-2.0"},
+    {"public": "cpp/include/PairCredentials.cpp", "origin": "components/c2lrs/src/PairCredentials.cpp", "sha256": "26ac83f3338b45c37213684b30cdffae53636650426a2ddc7f236b26f848b1ae", "license": "Apache-2.0"},
+    {"public": "cpp/include/PairCredentials.h", "origin": "components/c2lrs/src/PairCredentials.h", "sha256": "4ba611598e4e03088396903e396ada359a6562f33ade4848a9bc5a414e752164", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRS.cpp", "origin": "components/c2lrs/src/SecureLRS.cpp", "sha256": "984c5a53ef3283a7c1cd0f5a10873553b0e8a95393813ad2e7435d1161d292a1", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRS.h", "origin": "components/c2lrs/src/SecureLRS.h", "sha256": "88d3bbd613ed00b9cc4b4f3584a6fa9f892081374f11a48406ed05cf1428e539", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSCredentialStore.cpp", "origin": "components/c2lrs/src/SecureLRSCredentialStore.cpp", "sha256": "a8211a9c29a4493bb25d9453fb8536449d35f5364056cba925c93433076d5d9d", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSCredentialStore.h", "origin": "components/c2lrs/src/SecureLRSCredentialStore.h", "sha256": "affaafb518b0903f908d625a9d0075fe242bc3d34757fddd11b4bba6ea24bc6b", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSIntegration.cpp", "origin": "components/c2lrs/src/SecureLRSIntegration.cpp", "sha256": "a00549795e552c91adaa40d69868feb11a4183ff8e69a9486097f099e2655f70", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSIntegration.h", "origin": "components/c2lrs/src/SecureLRSIntegration.h", "sha256": "1fe52ef73610ded0a3347e3a24e2152bc216662cc4819b614ddd8ad6e0ddb116", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSOutputRetirement.h", "origin": "components/c2lrs/src/SecureLRSOutputRetirement.h", "sha256": "92b7f5d1f90d81fac605060029bef8e2dfdd4457437e065b194e7b292e91b417", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSPublication.h", "origin": "components/c2lrs/src/SecureLRSPublication.h", "sha256": "64b1d5744609b3370d1e7ac13e0cd4666275e646440c69b47d432916b262d3b1", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSSecurityPolicy.cpp", "origin": "components/c2lrs/src/SecureLRSSecurityPolicy.cpp", "sha256": "8b54af58a6b4d06d86417ed7793608c3f4b7bd25c8fe8ce2ff1ab42813ade255", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSSecurityPolicy.h", "origin": "components/c2lrs/src/SecureLRSSecurityPolicy.h", "sha256": "a658d2e438a9ba8afcd7073877796b470a266e1eb7bb428b7b0aab6ce0941776", "license": "Apache-2.0"},
+    {"public": "cpp/include/SecureLRSStateGate.h", "origin": "components/c2lrs/src/SecureLRSStateGate.h", "sha256": "d4907a448d3103ae6c5cd7dd66c68ce4ff23cc7459b98fda1b29ce59731941f1", "license": "Apache-2.0"}
+  ]
+}
+

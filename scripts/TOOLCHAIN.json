@@ -1,0 +1,26 @@
+{
+  "provenance_commit": "980fb0c50a32862d75b2fddb0946764da2ad01fc",
+  "tool_versions_inherited_from": "Historical FV-02-R5 toolchain retained unchanged through C2LRS R7",
+  "lean_version": "4.19.0",
+  "esbmc_version": "8.6.0",
+  "original_native_compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "downloads": {
+    "lean": {
+      "url": "https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst",
+      "archive": "lean-4.19.0-linux.tar.zst",
+      "sha256": "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe",
+      "directory": "lean-4.19.0-linux",
+      "executable": "lean-4.19.0-linux/bin/lean",
+      "binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023"
+    },
+    "esbmc": {
+      "url": "https://github.com/esbmc/esbmc/releases/download/v8.6/esbmc-linux.zip",
+      "archive": "esbmc-linux.zip",
+      "sha256": "07b00b4a2590fe285edb5ce063ca2e5fbb368bbe556cfe139014c173717637f6",
+      "directory": "esbmc",
+      "executable": "esbmc/release/bin/esbmc",
+      "binary_sha256": "4f9e846eaa56be8ba0f6b50c5c2772b1e488e82ab35e4e71e79627b6eed2ce2b"
+    }
+  },
+  "lake_binary_sha256": "5111aee5c9434ab05d4265606475ef22e8bda69aaf3a0657b61a7eec6e550bed"
+}

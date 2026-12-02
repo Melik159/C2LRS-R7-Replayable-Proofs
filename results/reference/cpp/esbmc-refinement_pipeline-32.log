@@ -1,0 +1,107 @@
+Target: 32-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing cpp/harness/refinement_pipeline.cpp
+In file included from <built-in>:477:
+<command line>:6:9: warning: redefining builtin macro [-Wbuiltin-macro-redefined]
+    6 | #define __STDC_HOSTED__ 0
+      |         ^
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.803s
+GOTO program processing time: 0.013s
+Starting Bounded Model Checking
+Symex completed in: 0.023s (295 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.008s (removed 183 assignments)
+Generated 129 VCC(s), 7 remaining after simplification (112 assignments)
+No solver specified; defaulting to bitwuzla
+Slicing time: 0.000s (removed 96 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R01 request closes every new publication at file cpp/harness/refinement_pipeline.cpp line 35 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.004s
+Slicing time: 0.000s (removed 91 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R04 an earlier owner must release first at file cpp/harness/refinement_pipeline.cpp line 44 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.008s (removed 41 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R05 output acknowledgement refines retirement at file cpp/harness/refinement_pipeline.cpp line 66 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 53 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R06 effective output state has no software pending output at file cpp/harness/refinement_pipeline.cpp line 68 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.006s
+Slicing time: 0.000s (removed 37 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R07 failed persistence is not effective at file cpp/harness/refinement_pipeline.cpp line 81 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.006s
+Slicing time: 0.001s (removed 39 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R08 effective state preserves authorization denial at file cpp/harness/refinement_pipeline.cpp line 83 column 5 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.007s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 35 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'R7R09 no software handoff after effective revocation at file cpp/harness/refinement_pipeline.cpp line 93 column 9 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.008s
+BMC program time: 0.102s
+
+** Results:
+/esbmc-vfs/cpp/atomic, function atomic
+  PASSED       [atomic.object-out-of-bounds.1]                   line  49  dereference failure: Access to object out of bounds
+  PASSED       [atomic.assertion.1]                              line  49  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function compare_exchange_strong
+  PASSED       [compare_exchange_strong.object-out-of-bounds.1]  line 100  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.1]             line 100  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [compare_exchange_strong.object-out-of-bounds.2]  line 102  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.2]             line 102  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [compare_exchange_strong.object-out-of-bounds.3]  line 104  dereference failure: Access to object out of bounds
+  PASSED       [compare_exchange_strong.assertion.3]             line 104  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function fetch_and
+  PASSED       [fetch_and.object-out-of-bounds.1]                line 158  dereference failure: Access to object out of bounds
+  PASSED       [fetch_and.assertion.1]                           line 158  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [fetch_and.object-out-of-bounds.2]                line 159  dereference failure: Access to object out of bounds
+  PASSED       [fetch_and.assertion.2]                           line 159  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function fetch_or
+  PASSED       [fetch_or.object-out-of-bounds.1]                 line 167  dereference failure: Access to object out of bounds
+  PASSED       [fetch_or.assertion.1]                            line 167  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [fetch_or.object-out-of-bounds.2]                 line 168  dereference failure: Access to object out of bounds
+  PASSED       [fetch_or.assertion.2]                            line 168  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/cpp/atomic, function load
+  PASSED       [load.object-out-of-bounds.1]                     line  69  dereference failure: Access to object out of bounds
+  PASSED       [load.assertion.1]                                line  69  dereference failure: Incorrect alignment when accessing data object
+cpp/harness/refinement_pipeline.cpp, function main
+  PASSED       [main.assertion.1]                                line  35  R7R01 request closes every new publication
+  PASSED       [main.assertion.2]                                line  37  R7R02 request denies the modeled session
+  PASSED       [main.assertion.3]                                line  39  R7R03 request is not retirement
+  PASSED       [main.assertion.4]                                line  44  R7R04 an earlier owner must release first
+  PASSED       [main.assertion.5]                                line  66  R7R05 output acknowledgement refines retirement
+  PASSED       [main.assertion.6]                                line  68  R7R06 effective output state has no software pending output
+  PASSED       [main.assertion.7]                                line  81  R7R07 failed persistence is not effective
+  PASSED       [main.assertion.8]                                line  83  R7R08 effective state preserves authorization denial
+  PASSED       [main.assertion.9]                                line  93  R7R09 no software handoff after effective revocation
+
+** 0 of 27 properties failed, 27 passed
+Solver: Bitwuzla 0.9.0 • Decision procedure total time: 0.038s • Avg: 0.001s/property
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.6.0 64-bit x86_64 linux

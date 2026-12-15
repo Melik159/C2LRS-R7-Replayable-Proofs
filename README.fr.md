@@ -1,46 +1,58 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# C2LRS R7 · Vérification de la révocation
+# C2LRS · Protéger les commandes radio
 
 [English](README.md) · [Français](README.fr.md) · [Українська](README.uk.md)
 
-[Authentification et protection contre le rejeu](auth-replay/README.fr.md) · Dans une session continue, à clé et sens de communication fixes, le modèle accepte chaque compteur complet au plus une fois. Cette étude distincte réunit 21 théorèmes et lemmes Lean et 18 assertions C++ par taille de mot. L’authentification dépend d’hypothèses cryptographiques explicites.
+**Un récepteur doit-il exécuter une commande valide qu’il a déjà reçue ?** Un message enregistré hier peut être intact. Le récepteur doit vérifier son origine, sa session et son éventuelle réutilisation.
 
-**13 des 15 obligations logicielles de SEC-REVOKE sont closes.** Ce décompte porte sur la révocation d’un appairage dans quatre configurations TX/RX ESP32 et ESP32-S3 avec SX127x. Il ne mesure ni la sécurité globale du firmware ni celle de la paire autonome Heltec.
+C2LRS vise à sécuriser les radiocommandes numériques grand public. Son micrologiciel peut réutiliser certains équipements existants, sous réserve de vérifier la carte et son profil. Ce dépôt rassemble les preuves et les expériences logicielles reproductibles.
 
-Que peut encore publier un récepteur après une demande acceptée ? Il refuse toute nouvelle publication de commande. Une publication déjà engagée peut se terminer. Une fois la révocation effective, le modèle garantit que le nombre de remises logicielles au pilote ne croît plus. Des octets déjà confiés au périphérique peuvent encore sortir.
+L’**authentification** vérifie l’origine, l’**intégrité** détecte les modifications et l’**anti-rejeu** écarte les répétitions. La **confidentialité** masquerait le contenu. La **disponibilité** maintiendrait le service. C2LRS ne revendique ni le secret des échanges radio ni une protection contre le brouillage.
 
-| Résultat | Ce que le lecteur peut vérifier |
+[Deux versions](docs/fr/presentation.md) sont étudiées. La campagne R7 porte sur l’intégration à ExpressLRS. La version autonome utilise ses propres chemins de commande. [Leurs garanties se lisent séparément](docs/fr/ecarts-versions.md).
+
+## Quelles menaces ?
+
+Le [modèle de menace](docs/fr/modele-de-menace.md) envisage un adversaire **radio** qui écoute, retarde ou injecte des paquets sans connaître la clé au départ, un adversaire **logiciel** qui exploite des défauts, et un adversaire **physique** qui peut restaurer la mémoire ou compromettre une clé. Ces capacités ne sont que partiellement couvertes.
+
+## Quelles protections ?
+
+Les deux appareils établissent une session à partir d’un secret partagé. Le récepteur contrôle la marque d’authentification et le compteur avant de transmettre la commande. L’intégration R7 permet aussi de demander la révocation de l’appairage. [Inventaire des onze familles de fonctions](docs/fr/fonctionnalites.md).
+
+## Qu’a-t-on démontré ?
+
+| Question | Résultat et frontière |
 |---|---|
-| **SW-12 CLOSED** · Chemin de stockage de production | La campagne documente deux copies synchronisées, fermées et relues. Les reconstructions et les contrôles SDK restent des résultats rapportés. |
-| **SW-13 CLOSED** · Raffinement des traces admissibles | La campagne résout 12/12 témoins dans leurs domaines. Une seule égalité stricte sur quinze est prouvée. La simulation complète et les bancs de production restent hors de cet export. |
-| **SW-03 OPEN** · Restauration | Lean montre pourquoi le refus au démarrage dépend de la conservation d’un enregistrement engagé. |
-| **SW-10 PARTIAL** · Progression bornée | Lean donne une exécution réussie et des exécutions admises qui empêchent la garantie universelle. |
+| [Rejeu](auth-replay/README.fr.md) | À session, clé et sens fixes, le modèle accepte chaque compteur complet au plus une fois. La preuve d’origine suppose notamment qu’un tiers ne peut pas forger une marque valide. |
+| [Révocation R7](docs/fr/results.md) | Dès que le récepteur accepte la demande, il bloque les nouvelles commandes. Une publication en cours peut finir. Une fois la révocation effective, le modèle exclut toute nouvelle transmission de commande au pilote logiciel. |
 
-## Deux expériences séparées
+[Garanties et hypothèses](docs/fr/garanties-de-securite.md) · [Matrice des menaces et des preuves](docs/fr/matrice-de-tracabilite.md)
 
-Avec la distribution Linux x86-64 de Lean 4.19.0, [le rejeu ciblé](docs/fr/reproduction.md) vérifie dix déclarations sur SW-03 et SW-10. Les entrées du modèle final sont isolées du corpus historique.
+## Comment lire les preuves ?
+
+Lean vérifie les raisonnements mathématiques. ESBMC, un vérificateur borné de programmes, contrôle des portions de C++. Les [trois expériences publiques](docs/fr/verification-formelle.md) sont distinctes.
+
+Pour la [révocation](docs/fr/matrix.md), **13 obligations logicielles sur 15** sont closes sur quatre configurations de recherche. Ce bilan inclut des travaux internes. Il ne mesure pas la sécurité globale.
+
+## Quelles limites ?
+
+Restaurer un ancien état peut rétablir une autorisation. Si tous les messages se perdent, la révocation peut ne jamais aboutir. Les preuves ne qualifient ni la cryptographie, ni le matériel, ni les effets physiques. [Limites et contre-exemples](docs/fr/limites.md).
+
+## Vérifier soi-même
+
+Sous Linux x86-64, consultez les [prérequis et résultats attendus](docs/fr/reproduction.md), puis lancez ces commandes à la racine d’un clone propre.
 
 ```bash
+python3 scripts/install_tools.py
 ./scripts/check_integrity.sh
-LEAN=/opt/lean-4.19.0-linux/bin/lean ./final/replay.sh
+./auth-replay/replay.sh
+./scripts/verify.sh
+./final/replay.sh
 ```
 
-Adaptez le chemin à votre installation. Le [premier export](https://github.com/Melik159/C2LRS-R7-Replayable-Proofs/tree/4ac04fcee057b7a7dd86b521c52db933c2055ecb) reste disponible via `./scripts/verify.sh` avec les outils verrouillés. Il porte sur 25 théorèmes R7, 3 témoins, 5 assertions fausses et 30 contrats C++ bornés. Aucun des deux rejeux ne recalcule les treize clôtures.
+[Parcours scientifique](docs/fr/methods.md) · [Historique](docs/fr/changelog.md) · [Version](docs/fr/release.md) · [Provenance](final/provenance.csv)
 
-## Lire les résultats
+[Hypothèses R7](docs/fr/limits.md) · [Obligations restantes](docs/fr/remaining.md) · [Premier export](https://github.com/Melik159/C2LRS-R7-Replayable-Proofs/tree/4ac04fcee057b7a7dd86b521c52db933c2055ecb)
 
-- [Résultats scientifiques](docs/fr/results.md)
-- [Méthode](docs/fr/methods.md)
-- [Matrice commentée](docs/fr/matrix.md)
-- [Hypothèses et limites](docs/fr/limits.md)
-- [Obligations restantes](docs/fr/remaining.md)
-- [Reproduction](docs/fr/reproduction.md)
-- [Évolution depuis la première publication](docs/fr/changelog.md)
-- [Notes de version](docs/fr/release.md)
-
-Référence scientifique figée `c21ef5eca982145a07d7a39334fa54f619b93111` · `c2lrs-r7-scientific-final-c21ef5e` (tag local de recherche).
-
-L’index [de provenance](final/provenance.csv) distingue les fichiers fournis des références internes. Les anciens guides à la racine de `docs/` et les journaux de référence sous `results/` décrivent la première édition. Aucune édition ne qualifie le matériel ou la liaison radio, ni ne prouve la sémantique du binaire.
-
-Mélik Lemariey · C2Spectrum · [Apache-2.0](LICENSE) · [Mentions](NOTICE) · [Licences du premier export](docs/LICENSING.md)
+Mélik Lemariey · C2Spectrum · [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Licences](docs/LICENSING.md)

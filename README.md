@@ -1,46 +1,58 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# C2LRS R7 · Verifying revocation
+# C2LRS · Protecting radio commands
 
 [English](README.md) · [Français](README.fr.md) · [Українська](README.uk.md)
 
-[Authentication and replay protection](auth-replay/README.md) · In a continuous session with a fixed key and direction, the model accepts each full counter at most once. This separate study includes 21 Lean theorems and lemmas and 18 C++ assertions per word size. Authentication depends on explicit cryptographic assumptions.
+**Should a receiver act on a valid command it has already received?** A frame recorded yesterday can still be intact. The receiver needs to know who sent it, whether it belongs to the current session and whether it has already been used.
 
-**13 of 15 SEC-REVOKE software obligations are closed.** This count covers pairing revocation on four ESP32 and ESP32-S3 TX/RX configurations with SX127x. It is neither a firmware security score nor an assessment of the standalone Heltec pair.
+C2LRS is firmware designed to protect commands on consumer digital radio control links. Existing equipment may be reusable after checking the board and profile. This repository provides proofs and software experiments you can reproduce.
 
-What can the receiver still publish after accepting a request? It blocks new command publications. The current owner may finish. Once revocation is effective, the model guarantees that the software handoff count never increases. Bytes already handed to a peripheral can still be emitted.
+**Authentication** checks origin, **integrity** detects changes and **replay protection** rejects repeats. **Confidentiality** would hide the content. **Availability** would keep the service running. C2LRS claims neither radio confidentiality nor resistance to jamming.
 
-| Finding | What a reader can check |
+[Two versions](docs/en/presentation.md) are studied. The R7 campaign covers the ExpressLRS integration. The standalone firmware has its own command paths. [Read their guarantees separately](docs/en/version-differences.md).
+
+## Which threats?
+
+The [threat model](docs/en/threat-model.md) considers a **radio** adversary who listens, delays or injects packets without initially knowing the key, a **software** adversary who exploits defects and a **physical** adversary who can restore memory or compromise a key. Coverage is partial.
+
+## What protections exist?
+
+The two devices establish a session using a shared secret. The receiver checks the authentication tag and counter before deciding whether to release a command. R7 adds a path to revoke the pairing. [Inventory of eleven feature families](docs/en/features.md).
+
+## What has been proved?
+
+| Question | Result and boundary |
 |---|---|
-| **SW-12 CLOSED** · Production storage path | The campaign reports two synchronized, closed and reread copies. Rebuilds and SDK checks are documented campaign results. |
-| **SW-13 CLOSED** · Admissible trace refinement | The campaign resolves 12/12 witnesses in their domains. Only one of fifteen strict equalities was proved. Full simulation and production harnesses remain outside this export. |
-| **SW-03 OPEN** · Restoration | Lean shows why reboot refusal depends on retaining a committed record. |
-| **SW-10 PARTIAL** · Bounded progress | Lean exhibits a successful run and admitted executions that defeat a universal guarantee. |
+| [Replay](auth-replay/README.md) | For a fixed session, key and direction, the model accepts each full counter at most once. The origin proof assumes, among other things, that a third party cannot forge a valid tag. |
+| [R7 revocation](docs/en/results.md) | When the receiver accepts a request it blocks new commands. A publication in progress may finish. Once revocation takes effect the model rules out further command handoffs to the software driver. |
 
-## Two separate experiments
+[Guarantees and assumptions](docs/en/security-guarantees.md) · [Threats and evidence matrix](docs/en/traceability-matrix.md)
 
-With the Linux x86-64 Lean 4.19.0 distribution, the [focused replay](docs/en/reproduction.md) checks ten declarations on SW-03 and SW-10. Final model inputs are isolated from the historical corpus.
+## How should I read the evidence?
+
+Lean checks mathematical reasoning. ESBMC, a bounded program verifier, checks parts of the C++ code. The [three public experiments](docs/en/formal-verification.md) are separate.
+
+The [revocation campaign](docs/en/matrix.md) closed **13 of 15 software obligations** for four research configurations only. This assessment includes internal work. It does not measure overall security.
+
+## Where are the limits?
+
+Restoring old state can restore authorization. If every message is lost, revocation may never take effect. The proofs do not certify the cryptography, hardware or physical effects. [Limits and counterexamples](docs/en/limitations.md).
+
+## Verify it yourself
+
+On Linux x86-64, start at the root of a clean clone, check the [prerequisites and expected results](docs/en/reproduction.md), then run these commands.
 
 ```bash
+python3 scripts/install_tools.py
 ./scripts/check_integrity.sh
-LEAN=/opt/lean-4.19.0-linux/bin/lean ./final/replay.sh
+./auth-replay/replay.sh
+./scripts/verify.sh
+./final/replay.sh
 ```
 
-Adjust the path for your installation. The [first export](https://github.com/Melik159/C2LRS-R7-Replayable-Proofs/tree/4ac04fcee057b7a7dd86b521c52db933c2055ecb) remains available through `./scripts/verify.sh` with the pinned tools. It covers 25 R7 theorems, 3 witnesses, 5 false claims and 30 bounded C++ contracts. Neither replay recomputes the thirteen closure decisions.
+[Scientific methods](docs/en/methods.md) · [History](docs/en/changelog.md) · [Release](docs/en/release.md) · [Provenance](final/provenance.csv)
 
-## Reading guide
+[R7 assumptions](docs/en/limits.md) · [Remaining obligations](docs/en/remaining.md) · [First export](https://github.com/Melik159/C2LRS-R7-Replayable-Proofs/tree/4ac04fcee057b7a7dd86b521c52db933c2055ecb)
 
-- [Scientific results](docs/en/results.md)
-- [Methods](docs/en/methods.md)
-- [Annotated matrix](docs/en/matrix.md)
-- [Assumptions and limits](docs/en/limits.md)
-- [Remaining obligations](docs/en/remaining.md)
-- [Reproduction](docs/en/reproduction.md)
-- [Changes since the first publication](docs/en/changelog.md)
-- [Release notes](docs/en/release.md)
-
-Frozen scientific reference `c21ef5eca982145a07d7a39334fa54f619b93111` · `c2lrs-r7-scientific-final-c21ef5e` (local research tag).
-
-The [provenance index](final/provenance.csv) separates included files from internal references. Legacy guides directly under `docs/` and reference logs under `results/` describe the first edition. Both editions exclude hardware and RF qualification and semantic binary proof.
-
-Mélik Lemariey · C2Spectrum · [Apache-2.0](LICENSE) · [Notices](NOTICE) · [First export licensing](docs/LICENSING.md)
+Mélik Lemariey · C2Spectrum · [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Licensing](docs/LICENSING.md)

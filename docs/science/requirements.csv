@@ -1,0 +1,9 @@
+requirement,T3_objective,T3_status,T4_security_property,T4_global_status,T4_software_property_status,T4_binary_assurance_status,T4_hardware_status
+SEC-AUTH,Authenticate admitted radio packets,PARTIAL,Authenticate admitted radio packets,PARTIAL,PARTIAL,PARTIAL,NOT_RUN
+SEC-AUTHZ,Only an authorized command reaches publication,CONDITIONAL,Only an authorized command reaches a software publication point,CONDITIONAL,CONDITIONAL,PARTIAL,NOT_RUN
+SEC-FRESH,Require fresh session evidence,PARTIAL,Require fresh session evidence,PARTIAL,PARTIAL,PARTIAL,NOT_RUN
+SEC-REPLAY,Reject consumed sequence values,PARTIAL,Reject sequence values already consumed,PARTIAL,PARTIAL,PARTIAL,NOT_RUN
+SEC-KEYS,Load and isolate pair credentials,PARTIAL,"Load, isolate and erase pair/session secrets",PARTIAL,PARTIAL,PARTIAL,NOT_RUN
+SEC-GEN,Reserve monotone session generations,CONDITIONAL,Reserve monotonically increasing session generations,CONDITIONAL,CONDITIONAL,PARTIAL,NOT_RUN
+SEC-INTEGRITY,Reject modified critical packet/record,PARTIAL,Reject modified critical packets and records,PARTIAL,PARTIAL,PARTIAL,NOT_RUN
+SEC-REVOKE,Prevent new publication after revocation,PARTIAL,Prevent new RC software effects after effective revocation,PARTIAL,PARTIAL,PARTIAL,NOT_RUN

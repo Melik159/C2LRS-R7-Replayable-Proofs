@@ -4,6 +4,41 @@
 
 [Accueil](../../README.fr.md) · [English](../en/reproduction.md) · [Українська](../uk/reproduction.md) · [SEC-REVOKE](matrix.md)
 
+## Rejouer les trois expériences
+
+Prévoir Linux x86-64, Git, Bash, Python 3.10 ou ultérieur, les utilitaires GNU dont `sha256sum` et `diff`, `tar`, `zstd`, `unzip`, un compilateur C++ et de la mémoire pour la limite de 4 Gio du vérificateur. Une connexion est requise pour le clone et le téléchargement initial. Le calcul ne nécessite ni firmware privé ni carte.
+
+```bash
+git clone https://github.com/Melik159/C2LRS-R7-Replayable-Proofs.git
+cd C2LRS-R7-Replayable-Proofs
+git rev-parse HEAD
+```
+
+Conserver l’identifiant affiché et le comparer à la version examinée. Éviter de créer des journaux à la racine, car le contrôle d’intégrité signale les fichiers supplémentaires. Exécuter chaque ligne après le succès de la précédente.
+
+```bash
+python3 scripts/install_tools.py
+./scripts/check_integrity.sh
+./auth-replay/replay.sh
+./scripts/verify.sh
+./final/replay.sh
+```
+
+Le [registre des outils](../../scripts/TOOLCHAIN.json) fixe Lean 4.19.0 et ESBMC 8.6.0. L’installateur vérifie les archives et exécutables dans `.tools/`. Une fois installés, les contrôles fonctionnent hors connexion. Attendre `INTEGRITY: PASS` puis les [résultats par expérience](verification-formelle.md). Les échecs attendus des contrôles négatifs sont interprétés par les lanceurs. Un code de sortie non nul du lanceur exige d’examiner son journal.
+
+## Mesure indépendante du 15 décembre 2026
+
+Relevé communiqué par l’évaluateur sur un ordinateur Linux x86-64, 16 Go de mémoire vive, Python 3.10.12. Ce sont des observations sur cette machine, hors installation. Les journaux chronométriques bruts de cette mesure ne sont pas fournis ici.
+
+| Lanceur | Durée observée |
+|---|---|
+| P1 · `./auth-replay/replay.sh` | 28,878 s |
+| P2 · `./scripts/verify.sh` | 56,011 s |
+| P3 · `./final/replay.sh` | 7,246 s |
+| **Total des trois rejeux** | **92,135 s** |
+
+Les durées varient avec le processeur, la mémoire disponible, les accès disque et la charge. Aucun délai maximal ne s’en déduit. [P1 en détail](../../auth-replay/README.fr.md) · [Matrice de traçabilité](matrice-de-tracabilite.md).
+
 ## Choisir le résultat à vérifier
 
 Exécutez les commandes à la racine d’une copie propre sous Linux x86-64. Utilisez un terminal Bash, Python 3.10 ou ultérieur, les outils GNU usuels dont `sha256sum`, et `diff`. Vérifiez la provenance du dépôt ou de l’archive par un canal de confiance. Un manifeste inclus détecte une modification accidentelle sans authentifier l’éditeur.

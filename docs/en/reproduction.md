@@ -4,6 +4,41 @@
 
 [Home](../../README.md) · [Français](../fr/reproduction.md) · [Українська](../uk/reproduction.md) · [SEC-REVOKE](matrix.md)
 
+## Run all three experiments
+
+Use Linux x86-64, Git, Bash, Python 3.10 or later, GNU tools including `sha256sum` and `diff`, `tar`, `zstd`, `unzip`, a C++ compiler and memory for the verifier’s 4 GiB limit. Network access is needed for cloning and initial downloads. No private firmware or board is required.
+
+```bash
+git clone https://github.com/Melik159/C2LRS-R7-Replayable-Proofs.git
+cd C2LRS-R7-Replayable-Proofs
+git rev-parse HEAD
+```
+
+Keep the printed identifier and compare it with the reviewed revision. Avoid creating logs at the repository root because the integrity check flags unexpected files. Run each line after the previous one succeeds.
+
+```bash
+python3 scripts/install_tools.py
+./scripts/check_integrity.sh
+./auth-replay/replay.sh
+./scripts/verify.sh
+./final/replay.sh
+```
+
+The [tool lock](../../scripts/TOOLCHAIN.json) pins Lean 4.19.0 and ESBMC 8.6.0. The installer checks archives and executables under `.tools/`. Checks run offline after installation. Expect `INTEGRITY: PASS` then the [per-experiment results](formal-verification.md). Runners interpret expected negative failures. A nonzero runner exit requires checking its log.
+
+## Independent measurement on 15 December 2026
+
+Timing reported by the evaluator on a Linux x86-64 computer with 16 GB of memory and Python 3.10.12. These observations apply to that machine, excluding installation. Raw timing logs for this observation are not included here.
+
+| Runner | Observed duration |
+|---|---|
+| P1 · `./auth-replay/replay.sh` | 28.878 s |
+| P2 · `./scripts/verify.sh` | 56.011 s |
+| P3 · `./final/replay.sh` | 7.246 s |
+| **Total of three replays** | **92.135 s** |
+
+Timings vary with processor, available memory, disk access and load. They imply no time bound. [P1 in detail](../../auth-replay/README.md) · [Traceability matrix](traceability-matrix.md).
+
 ## Choose the result to check
 
 Run commands from a clean checkout root on Linux x86-64. Use Bash, Python 3.10 or later, standard GNU utilities including `sha256sum`, and `diff`. Verify repository or archive provenance through a trusted channel. An included manifest detects accidental change without authenticating the publisher.

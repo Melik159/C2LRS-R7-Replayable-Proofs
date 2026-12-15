@@ -1,0 +1,13 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+LEAN proofs: 21 PASS. Axioms: ['Quot.sound', 'propext']
+LEAN examples: 12 PASS. False statements rejected: 5/5
+ESBMC version 8.6.0 64-bit x86_64 linux
+C.cpp SHA-256 07344a892d6a86f104ae69b4910cb71d36d3cdb349ec5cb0be6af9905074e0b0
+ESBMC C 32 bits: 8/8 PASS
+ESBMC C 64 bits: 8/8 PASS
+NEG-C 64 bits: expected counterexample confirmed
+B.cpp SHA-256 bd058c6aa678c2d8c1734c5cad7a180e4df56f9c10ba225b9fd71c3fa070ceac
+ESBMC B 32 bits: 10/10 PASS
+ESBMC B 64 bits: 10/10 PASS
+NEG-B 64 bits: expected counterexample confirmed
+PASS for the executed checks only. Standalone firmware: NOT_ESTABLISHED.

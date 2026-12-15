@@ -4,6 +4,8 @@
 
 [English](README.md) · [Français](README.fr.md) · [Українська](README.uk.md)
 
+[Authentication and replay protection](auth-replay/README.md) · In a continuous session with a fixed key and direction, the model accepts each full counter at most once. This separate study includes 21 Lean theorems and lemmas and 18 C++ assertions per word size. Authentication depends on explicit cryptographic assumptions.
+
 **13 of 15 SEC-REVOKE software obligations are closed.** This count covers pairing revocation on four ESP32 and ESP32-S3 TX/RX configurations with SX127x. It is neither a firmware security score nor an assessment of the standalone Heltec pair.
 
 What can the receiver still publish after accepting a request? It blocks new command publications. The current owner may finish. Once revocation is effective, the model guarantees that the software handoff count never increases. Bytes already handed to a peripheral can still be emitted.

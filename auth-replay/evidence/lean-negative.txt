@@ -1,0 +1,15 @@
+Negative.lean:4:52: error: tactic 'decide' proved that the proposition
+  verify exact 0 (probe 0 1) = some 0
+is false
+Negative.lean:5:52: error: tactic 'decide' proved that the proposition
+  verify exact 1 (probe 0 0) = some 0
+is false
+Negative.lean:6:71: error: tactic 'decide' proved that the proposition
+  verify exact limit (probe 252 4294967295) = some limit
+is false
+Negative.lean:7:58: error: tactic 'decide' proved that the proposition
+  verify unavailable 0 (probe 0 0) = some 0
+is false
+Negative.lean:8:54: error: tactic 'decide' proved that the proposition
+  verify constant 33 (probe 0 0) = none
+is false

@@ -1,0 +1,77 @@
+Target: 32-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing C.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.470s
+GOTO program processing time: 0.002s
+Starting Bounded Model Checking
+Symex completed in: 0.399s (4812 assignments)
+Caching time: 0.003s (removed 0 assertions)
+Slicing time: 0.084s (removed 3090 assignments)
+Generated 3497 VCC(s), 552 remaining after simplification (1722 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.177s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 7.771s
+BMC program time: 8.438s
+
+** Results:
+C.cpp, function calculatePacketTag
+  PASSED       [calculatePacketTag.assertion.1]                line  69  C01 at most one authentication query
+  PASSED       [calculatePacketTag.array-bounds-violated.1]    line  71  array bounds violated: array `answer' lower bound
+  PASSED       [calculatePacketTag.array-bounds-violated.2]    line  71  array bounds violated: array `answer' upper bound
+  PASSED       [calculatePacketTag.assertion.2]                line  71  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [calculatePacketTag.array-bounds-violated.3]    line  71  dereference failure: array bounds violated
+C.cpp, function canAcceptCommand
+  PASSED       [canAcceptCommand.object-out-of-bounds.1]       line  64  dereference failure: Access to object out of bounds
+  PASSED       [canAcceptCommand.assertion.1]                  line  64  dereference failure: Incorrect alignment when accessing data object
+C.cpp, function check
+  PASSED       [check.array-bounds-violated.1]                 line 150  array bounds violated: array `data' lower bound
+  PASSED       [check.array-bounds-violated.2]                 line 150  array bounds violated: array `data' upper bound
+  PASSED       [check.array-bounds-violated.3]                 line 154  array bounds violated: array `answer' lower bound
+  PASSED       [check.array-bounds-violated.4]                 line 154  array bounds violated: array `answer' upper bound
+  PASSED       [check.array-bounds-violated.5]                 line 155  array bounds violated: array `answer' lower bound
+  PASSED       [check.array-bounds-violated.6]                 line 155  array bounds violated: array `answer' upper bound
+  PASSED       [check.array-bounds-violated.7]                 line 155  array bounds violated: array `data' lower bound
+  PASSED       [check.array-bounds-violated.8]                 line 155  array bounds violated: array `data' upper bound
+  PASSED       [check.assertion.1]                             line 170  C02 exact domain of the query
+  PASSED       [check.assertion.2]                             line 171  C03 query uses the full mathematical counter
+  PASSED       [check.assertion.3]                             line 172  C04 acceptance iff specification
+  PASSED       [check.assertion.4]                             line 173  C05 rejection preserves state
+  PASSED       [check.assertion.5]                             line 174  C06 accepted next state
+  PASSED       [check.assertion.6]                             line 175  C07 no accepted wrap or stall
+  PASSED       [check.assertion.7]                             line 176  C08 successful comparison required
+C.cpp, function constantTimeEqual
+  PASSED       [constantTimeEqual.assertion.1]                 line 131  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [constantTimeEqual.null-pointer-dereference.1]  line 131  dereference failure: NULL pointer
+  PASSED       [constantTimeEqual.array-bounds-violated.1]     line 131  dereference failure: array bounds violated
+C.cpp, function directionIsInbound
+  PASSED       [directionIsInbound.object-out-of-bounds.1]     line  63  dereference failure: Access to object out of bounds
+  PASSED       [directionIsInbound.assertion.1]                line  63  dereference failure: Incorrect alignment when accessing data object
+C.cpp, function isEstablished
+  PASSED       [isEstablished.object-out-of-bounds.1]          line  65  dereference failure: Access to object out of bounds
+  PASSED       [isEstablished.assertion.1]                     line  65  dereference failure: Incorrect alignment when accessing data object
+C.cpp, function verifyPacket
+  PASSED       [verifyPacket.object-out-of-bounds.1]           line  93  dereference failure: Access to object out of bounds
+  PASSED       [verifyPacket.assertion.1]                      line  93  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verifyPacket.assertion.2]                      line  96  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verifyPacket.null-pointer-dereference.1]       line  96  dereference failure: NULL pointer
+  PASSED       [verifyPacket.array-bounds-violated.1]          line  96  dereference failure: array bounds violated
+  PASSED       [verifyPacket.assertion.3]                      line  99  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verifyPacket.null-pointer-dereference.2]       line  99  dereference failure: NULL pointer
+  PASSED       [verifyPacket.array-bounds-violated.2]          line  99  dereference failure: array bounds violated
+  PASSED       [verifyPacket.object-out-of-bounds.2]           line 102  dereference failure: Access to object out of bounds
+  PASSED       [verifyPacket.assertion.4]                      line 102  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verifyPacket.object-out-of-bounds.3]           line 103  dereference failure: Access to object out of bounds
+  PASSED       [verifyPacket.assertion.5]                      line 103  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verifyPacket.object-out-of-bounds.4]           line 119  dereference failure: Access to object out of bounds
+  PASSED       [verifyPacket.assertion.6]                      line 119  dereference failure: Incorrect alignment when accessing data object
+C.cpp, function wipe
+  PASSED       [wipe.assertion.1]                              line  83  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [wipe.array-bounds-violated.1]                  line  83  dereference failure: array bounds violated
+
+** 0 of 45 properties failed, 45 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.6.0 64-bit x86_64 linux

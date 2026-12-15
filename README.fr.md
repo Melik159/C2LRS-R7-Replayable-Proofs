@@ -4,6 +4,8 @@
 
 [English](README.md) · [Français](README.fr.md) · [Українська](README.uk.md)
 
+[Authentification et protection contre le rejeu](auth-replay/README.fr.md) · Dans une session continue, à clé et sens de communication fixes, le modèle accepte chaque compteur complet au plus une fois. Cette étude distincte réunit 21 théorèmes et lemmes Lean et 18 assertions C++ par taille de mot. L’authentification dépend d’hypothèses cryptographiques explicites.
+
 **13 des 15 obligations logicielles de SEC-REVOKE sont closes.** Ce décompte porte sur la révocation d’un appairage dans quatre configurations TX/RX ESP32 et ESP32-S3 avec SX127x. Il ne mesure ni la sécurité globale du firmware ni celle de la paire autonome Heltec.
 
 Que peut encore publier un récepteur après une demande acceptée ? Il refuse toute nouvelle publication de commande. Une publication déjà engagée peut se terminer. Une fois la révocation effective, le modèle garantit que le nombre de remises logicielles au pilote ne croît plus. Des octets déjà confiés au périphérique peuvent encore sortir.

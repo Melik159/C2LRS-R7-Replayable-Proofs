@@ -1,0 +1,8 @@
+import Examples
+open C2Proof Examples
+
+example : verify exact 0 (probe 0 1) = some 0 := by decide
+example : verify exact 1 (probe 0 0) = some 0 := by decide
+example : verify exact limit (probe 252 4294967295) = some limit := by decide
+example : verify unavailable 0 (probe 0 0) = some 0 := by decide
+example : verify constant 33 (probe 0 0) = none := by decide

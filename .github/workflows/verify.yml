@@ -23,6 +23,10 @@ jobs:
         run: python3 scripts/install_tools.py
       - name: Replay evidence
         run: ./scripts/verify.sh
+      - name: Verify the SW-03 and SW-10 Lean results
+        run: ./final/replay.sh
+      - name: Verify authentication and replay protection
+        run: ./auth-replay/replay.sh
       - name: Audit publication boundary
         run: ./scripts/audit_public.py
 

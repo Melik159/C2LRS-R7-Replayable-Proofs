@@ -1,0 +1,71 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing B.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.196s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.018s (395 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.001s (removed 263 assignments)
+Generated 323 VCC(s), 48 remaining after simplification (132 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.004s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.017s
+BMC program time: 0.042s
+
+** Results:
+B.cpp, function blake2sFinal
+  PASSED       [blake2sFinal.assertion.1]               line 115  B08 output and transcript order
+  PASSED       [blake2sFinal.object-out-of-bounds.1]    line 115  dereference failure: Access to object out of bounds
+  PASSED       [blake2sFinal.assertion.2]               line 115  dereference failure: Incorrect alignment when accessing data object
+B.cpp, function blake2sInit
+  PASSED       [blake2sInit.object-out-of-bounds.1]     line  73  dereference failure: Access to object out of bounds
+  PASSED       [blake2sInit.assertion.1]                line  73  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sInit.assertion.2]                line  75  B01 key selection and sizes
+B.cpp, function blake2sUpdate
+  PASSED       [blake2sUpdate.object-out-of-bounds.1]   line  83  dereference failure: Access to object out of bounds
+  PASSED       [blake2sUpdate.assertion.1]              line  83  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sUpdate.object-out-of-bounds.2]   line  84  dereference failure: Access to object out of bounds
+  PASSED       [blake2sUpdate.assertion.2]              line  84  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sUpdate.assertion.3]              line  86  B02 packet domain
+  PASSED       [blake2sUpdate.assertion.4]              line  90  B03 version
+  PASSED       [blake2sUpdate.object-out-of-bounds.3]   line  90  dereference failure: Access to object out of bounds
+  PASSED       [blake2sUpdate.assertion.5]              line  90  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sUpdate.array-bounds-violated.1]  line  90  dereference failure: array bounds violated
+  PASSED       [blake2sUpdate.assertion.6]              line  93  B04 direction
+  PASSED       [blake2sUpdate.object-out-of-bounds.4]   line  93  dereference failure: Access to object out of bounds
+  PASSED       [blake2sUpdate.assertion.7]              line  93  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sUpdate.array-bounds-violated.2]  line  93  dereference failure: array bounds violated
+  PASSED       [blake2sUpdate.object-out-of-bounds.5]   line  96  dereference failure: Access to object out of bounds
+  PASSED       [blake2sUpdate.assertion.8]              line  96  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sUpdate.array-bounds-violated.3]  line  96  dereference failure: array bounds violated
+  PASSED       [blake2sUpdate.assertion.9]              line  97  B05 complete counter
+  PASSED       [blake2sUpdate.array-bounds-violated.4]  line 103  array bounds violated: array `referenceHeader' upper bound
+  PASSED       [blake2sUpdate.object-out-of-bounds.6]   line 103  dereference failure: Access to object out of bounds
+  PASSED       [blake2sUpdate.assertion.10]             line 103  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [blake2sUpdate.array-bounds-violated.5]  line 103  dereference failure: array bounds violated
+  PASSED       [blake2sUpdate.assertion.11]             line 104  B06 all header bytes
+  PASSED       [blake2sUpdate.assertion.12]             line 108  B07 no extra update
+B.cpp, function check
+  PASSED       [check.array-bounds-violated.1]          line 175  array bounds violated: array `p' upper bound
+  PASSED       [check.array-bounds-violated.2]          line 176  array bounds violated: array `p' upper bound
+  PASSED       [check.array-bounds-violated.3]          line 176  array bounds violated: array `referenceHeader' upper bound
+  PASSED       [check.assertion.1]                      line 185  B09 errors propagated
+  PASSED       [check.assertion.2]                      line 186  B10 stop at first error
+B.cpp, function store32
+  PASSED       [store32.assertion.1]                    line 145  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [store32.array-bounds-violated.1]        line 145  dereference failure: array bounds violated
+  PASSED       [store32.assertion.2]                    line 146  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [store32.array-bounds-violated.2]        line 146  dereference failure: array bounds violated
+  PASSED       [store32.assertion.3]                    line 147  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [store32.array-bounds-violated.3]        line 147  dereference failure: array bounds violated
+  PASSED       [store32.assertion.4]                    line 148  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [store32.array-bounds-violated.4]        line 148  dereference failure: array bounds violated
+
+** 0 of 42 properties failed, 42 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.6.0 64-bit x86_64 linux

@@ -1,0 +1,5 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+  FAILED       [check.assertion.3]                      line 187  NEG-B
+** 1 of 43 properties failed, 34 passed, 8 not checked
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

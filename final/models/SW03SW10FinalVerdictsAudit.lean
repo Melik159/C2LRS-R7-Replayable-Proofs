@@ -1,0 +1,15 @@
+-- SPDX-FileCopyrightText: 2026 Mélik Lemariey
+-- SPDX-License-Identifier: Apache-2.0
+
+import SW03SW10FinalVerdictsR7
+
+#print axioms R7FinalVerdicts.retained_committed_record_reconstructs_safe_state
+#print axioms R7FinalVerdicts.coherent_restoration_is_admitted
+#print axioms R7FinalVerdicts.restored_clear_state_reboots_authorized
+#print axioms R7FinalVerdicts.global_software_anti_rollback_is_not_satisfied
+#print axioms R7FinalVerdicts.all_loss_execution_never_eventually_effective
+#print axioms R7FinalVerdicts.unscheduled_execution_never_eventually_effective
+#print axioms R7FinalVerdicts.universal_eventual_progress_is_not_satisfied
+#print axioms R7FinalVerdicts.successful_schedule_has_finite_completion
+#print axioms R7FinalVerdicts.effective_state_is_a_safety_invariant
+#print axioms R7FinalVerdicts.universal_temporally_bounded_progress_is_not_satisfied

@@ -1,0 +1,10 @@
+'R7FinalVerdicts.retained_committed_record_reconstructs_safe_state' depends on axioms: [propext]
+'R7FinalVerdicts.coherent_restoration_is_admitted' does not depend on any axioms
+'R7FinalVerdicts.restored_clear_state_reboots_authorized' does not depend on any axioms
+'R7FinalVerdicts.global_software_anti_rollback_is_not_satisfied' depends on axioms: [propext]
+'R7FinalVerdicts.all_loss_execution_never_eventually_effective' depends on axioms: [propext]
+'R7FinalVerdicts.unscheduled_execution_never_eventually_effective' depends on axioms: [propext]
+'R7FinalVerdicts.universal_eventual_progress_is_not_satisfied' depends on axioms: [propext]
+'R7FinalVerdicts.successful_schedule_has_finite_completion' does not depend on any axioms
+'R7FinalVerdicts.effective_state_is_a_safety_invariant' depends on axioms: [propext]
+'R7FinalVerdicts.universal_temporally_bounded_progress_is_not_satisfied' depends on axioms: [propext]

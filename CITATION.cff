@@ -4,8 +4,7 @@ cff-version: 1.2.0
 message: "Please cite this reproducible evidence package and retain its stated scope and limitations."
 type: software
 title: "C2LRS R7 — Replayable Formal Verification Evidence"
-version: "R7-public-evidence-1"
-date-released: 2026-12-02
+version: "R7-public-evidence-2"
 authors:
   - family-names: "Lemariey"
     given-names: "Mélik"
@@ -15,15 +14,14 @@ url: "https://c2spectrum.com"
 repository-code: "https://github.com/Melik159/C2LRS-R7-Replayable-Proofs"
 license: Apache-2.0
 abstract: >-
-  Authentic selected Lean proofs and local C++ contracts from C2LRS R7,
-  derived from source commit 980fb0c50a32862d75b2fddb0946764da2ad01fc.
-  The package establishes selected model and source-level properties only; it
-  does not establish complete firmware correctness, binary assurance, hardware
-  qualification, or operational safety.
+  C2LRS R7 SEC-REVOKE scientific results at c21ef5eca982145a07d7a39334fa54f619b93111.
+  This edition includes a focused Lean replay of SW-03 and SW-10 and retains
+  the original public evidence from 980fb0c50a32862d75b2fddb0946764da2ad01fc.
+  The software matrix reports campaign decisions. Neither replay establishes
+  global firmware security, binary semantics or hardware qualification.
 keywords:
   - formal verification
   - Lean 4
   - ESBMC
   - embedded firmware security
   - reproducible research
-
